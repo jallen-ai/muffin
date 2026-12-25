@@ -1,0 +1,13 @@
+{
+  "name": "Muffin",
+  "short_name": "Muffin",
+  "start_url": "./",
+  "display": "fullscreen",
+  "display_override": ["fullscreen", "standalone"],
+  "background_color": "#bfe6f5",
+  "theme_color": "#bfe6f5",
+  "icons": [
+    { "src": "icon-180.png", "sizes": "180x180", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}
