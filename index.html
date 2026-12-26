@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Muffin</title>
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Muffin">
@@ -13,42 +13,46 @@
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="apple-touch-icon" href="./icon-180.png">
 <link rel="icon" href="./icon-180.png">
-  <script type="module" crossorigin src="./assets/index-DfM627R0.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-HArILtmo.css">
+<style>:root{--ink:#4a2f27;--cream:#fffaf0;font-family:ui-rounded,SF Pro Rounded,Arial Rounded MT Bold,Nunito,system-ui,sans-serif}*{box-sizing:border-box}html,body{height:100%;margin:0}body{padding:max(3.5vh,env(safe-area-inset-top)) max(3vw,env(safe-area-inset-right)) max(4.5vh,env(safe-area-inset-bottom)) max(3vw,env(safe-area-inset-left));color:var(--ink);-webkit-user-select:none;user-select:none;background:linear-gradient(#bfe6f5,#dff2e4 60%,#a5de6f);grid-template-rows:auto 1fr;gap:min(3vh,26px);display:grid;overflow:hidden}h1{text-align:center;letter-spacing:-.02em;color:var(--cream);-webkit-text-stroke:.1em var(--ink);paint-order:stroke fill;margin:0;font-size:clamp(34px,10vmin,96px);font-weight:900;line-height:1}main{grid-auto-columns:minmax(0,1fr);grid-auto-flow:column;gap:min(3vw,30px);min-height:0;display:grid}a{border:6px solid var(--cream);min-height:0;color:var(--cream);touch-action:manipulation;border-radius:36px;flex-direction:column;justify-content:flex-end;align-items:center;gap:min(1.6vh,12px);padding:0 12px min(3.4vh,28px);text-decoration:none;display:flex;position:relative;overflow:hidden;box-shadow:0 9px #0000002b}img{object-fit:cover;object-position:center 38%;-webkit-user-drag:none;pointer-events:none;width:100%;height:100%;position:absolute;inset:0}b,i{position:relative}a{-webkit-touch-callout:none}a:active{transform:translateY(5px);box-shadow:0 4px #0000002b}a:focus-visible{outline-offset:3px;outline:6px solid #ffc93c}b{-webkit-text-stroke:.14em var(--ink);paint-order:stroke fill;text-align:center;font-size:clamp(26px,6.4vmin,60px);font-weight:900;line-height:1}i{border:4px solid var(--cream);white-space:nowrap;background:#d9573f;border-radius:99px;padding:.55em 1.4em;font-size:clamp(17px,3.2vmin,28px);font-style:normal;font-weight:900;box-shadow:0 5px #a63d2a}@media (orientation:portrait){main{grid-auto-rows:minmax(0,1fr);grid-auto-columns:auto;grid-auto-flow:row}}</style>
 </head>
 <body>
-<canvas id="view"></canvas>
-<div id="touch"></div>
-<div id="hud">
-  <div id="stats"><div id="hearts"></div><div class="row"><span id="lives" class="chip"></span><span id="coins" class="chip"></span><span id="bottles" class="chip"></span></div></div>
-  <div id="level"><div id="mice"></div><div id="clock"></div></div>
-  <div id="arrow"><i></i></div>
-  <div id="ghost"></div>
-  <div id="hint-move" class="bubble">Slide to run</div>
-  <div id="tip" class="bubble" role="status"></div>
-  <div id="ring"><div id="knob"></div></div>
-  <div id="jump"><b>Jump</b><small>Space</small></div>
-  <div id="game"></div>
-  <div id="settle"><i></i><span></span></div>
-</div>
-<div id="curtain"></div>
-<div id="banner"><b></b><span></span></div>
-<button id="shop" class="place">Shop</button>
-<button id="closet" class="place">Closet</button>
-<button id="meet" class="place"></button>
-<button id="pounce"><b>Pounce</b><small>X</small></button>
-<button id="creep" aria-pressed="false"><svg viewBox="0 0 24 24" fill="currentColor"><ellipse cx="12" cy="16.200" rx="5" ry="4.200"/><circle cx="5.200" cy="11.500" r="2.100"/><circle cx="9.400" cy="7.500" r="2.200"/><circle cx="14.600" cy="7.500" r="2.200"/><circle cx="18.800" cy="11.500" r="2.100"/></svg><b>Creep</b><small>C</small></button>
-<button id="zoom" aria-label="Zoom out">
-  <svg viewBox="0 0 24 24" fill="none" stroke="#4a2f27" stroke-width="2.600" stroke-linecap="round"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500L20.500 20.500M7.700 10.500h5.600"/><path class="plus" d="M10.500 7.700v5.600"/></svg>
-</button>
-<button id="pal" aria-label="Friend"><i></i><span></span><small>F</small></button>
-<button id="potion" aria-label="Drink invisibility milk"><i></i><span><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M12.500 4h7v5l5 6.500V26a3 3 0 0 1-3 3h-11a3 3 0 0 1-3-3V15.500l5-6.500z" fill="#e6d6fb" stroke="#4a2f27" stroke-width="2.200" stroke-linejoin="round"/><path d="M9 17h14v8.500a2 2 0 0 1-2 2H11a2 2 0 0 1-2-2z" fill="#a987d6"/><path d="M16 16.500l1.600 3.300 3.600.4-2.700 2.500.8 3.600-3.300-1.900-3.300 1.900.8-3.600-2.700-2.500 3.600-.4z" fill="#fffaf0"/><path d="M12 3h8v3h-8z" fill="#b57f4d" stroke="#4a2f27" stroke-width="2"/></svg></span><small>V</small></button>
-<button id="book" aria-label="Stars and powers"></button>
-<button id="mute" aria-label="Mute sound">
-  <svg viewBox="0 0 24 24" fill="none" stroke="#4a2f27" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5v5h3.5L12 18.5v-13L7.500 9.500z" fill="#4a2f27"/><path class="waves" d="M15.500 9a4 4 0 0 1 0 6M18 6.500a7.500 7.500 0 0 1 0 11"/><path class="slash" d="M16 9.500l5 5M21 9.500l-5 5"/></svg>
-</button>
-<div id="panel" role="dialog"><div id="card"></div></div>
-<div id="turn"><svg viewBox="0 0 64 64" fill="none" stroke="#4a2f27" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="26" width="48" height="28" rx="6" fill="#fffaf0"/><path d="M14 16a22 22 0 0 1 32-3M47 5v9h-9"/></svg><b>Turn your phone sideways</b></div>
-<div id="title"><h1>Muffin</h1><button id="play">Play</button></div>
+<h1>Muffin</h1>
+<main>
+<!-- To add a game: one more link here, its folder in PAGES in public/sw.js, and in GAMES in tools/build-site.mjs. -->
+<a href="mice/"><img src="./assets/mice-qI0tEj8H.jpg" alt=""><b>Mouse Hunt</b><i>Catch the mice</i></a>
+<a href="hoops/"><img src="./assets/hoops-D_F88khz.jpg" alt=""><b>Muffin Hoops</b><i>Play basketball</i></a>
+</main>
+<script>
+// The offline helper from before the home page answers every address with this page.
+// So a tap waits until the new helper is in charge. That happens once, on the first open after the update.
+const sw = navigator.serviceWorker;
+const answers = () => new Promise((yes) => { const c = new MessageChannel(); c.port1.onmessage = () => yes(true); sw.controller.postMessage('who', [c.port2]); setTimeout(() => yes(false), 800); });
+const taken = sw && new Promise((yes) => sw.addEventListener('controllerchange', () => yes(true), { once: true }));
+const reg = sw?.register('./sw.js').catch(() => null);
+/** True once a game will really open. False if that needs the internet and there is none. */
+async function check() {
+  if (!sw?.controller || await answers()) return true;
+  if (!navigator.onLine) return false;
+  reg.then((r) => r?.update()).catch(() => {}); // a download that broke off does not start again by itself
+  const slow = new Promise((go) => setTimeout(async () => {
+    const there = await fetch('./mice/index.html?' + Date.now(), { cache: 'no-store' }).then((r) => r.ok, () => false);
+    // Without the old helper every game opens from the internet, so only let go of it when there is internet.
+    if (there) await (await sw.getRegistration())?.unregister();
+    go(there);
+  }, 20000));
+  return Promise.race([taken, slow]);
+}
+let ready = check();
+addEventListener('online', () => { ready = check(); });
+for (const a of document.querySelectorAll('main a')) {
+  const say = a.querySelector('i'), was = say.textContent;
+  a.addEventListener('click', async (e) => {
+    e.preventDefault();
+    const t = setTimeout(() => { say.textContent = 'Getting ready'; }, 300);
+    const ok = await ready; clearTimeout(t); say.textContent = ok ? was : 'Needs internet once';
+    if (ok) location.href = a.href; else { ready = check(); setTimeout(() => { say.textContent = was; }, 4000); }
+  });
+}
+</script>
 </body>
 </html>
